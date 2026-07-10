@@ -9,7 +9,7 @@ Supports:
 =========================================
 """
 
-from google import genai
+import google.generativeai as genai
 from huggingface_hub import InferenceClient
 
 from config import (
@@ -23,10 +23,7 @@ from config import (
 # Gemini Client
 # =========================================
 
-gemini_client = genai.Client(
-    api_key=GEMINI_API_KEY
-)
-
+genai.configure(api_key=GEMINI_API_KEY)
 # =========================================
 # Hugging Face Client
 # =========================================
@@ -47,8 +44,7 @@ def gemini_chat(prompt: str) -> str:
 
     try:
 
-        response = gemini_client.models.generate_content(
-            model=GEMINI_MODEL,
+        response = genai.GenerativeModel(GEMINI_MODEL).generate_content(
             contents=prompt
         )
 
